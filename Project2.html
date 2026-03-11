@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AIC A Mini Exhibit by Donna Le</title>
+  <link rel="stylesheet" href="Project2.css" />
+  <script src="Project2.js" defer></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+</head>
+<body>
+<!-- Here is the side bar -->
+ <aside id="sidebar">
+    <div class="sidebar-header">
+      <p class="sidebar-eyebrow">Art Institute of Chicago</p>
+      <h1 class="sidebar-title">The Breath of Art</h1>
+      <p class="sidebar-subtitle">A Mini Exhibit of Five Movements</p>
+    </div>
+
+    <p class="sidebar-label">Select a movement you want to see</p>
+    <ul class="theme-list" id="theme-list"></ul>
+
+    <div class="sidebar-footer">
+      Collection data and images courtesy of the
+      <a href="https://www.artic.edu" target="_blank">Art Institute of Chicago</a>
+      via the <a href="https://api.artic.edu/docs/" target="_blank">AIC Public API</a>.
+    </div>
+  </aside>
+
+  <!-- Here is the main content -->
+  <main id="main">
+    <div id="topbar">
+      <span id="exhibit-title">Select a movement to explore</span>
+      <span id="exhibit-count"></span>
+    </div>
+    <div id="gallery-wrap">
+      <div id="status"> <!--status message before API get the data-->
+        <p class="status-message">Please select a movement on the sidebar</p>
+      </div>
+      <div id="gallery" style="display:none"></div>
+    </div>
+  </main>
+
+  <!-- Here is the hidden content-->
+
+  <div id="modal-overlay">
+    <div id="modal">
+      <!-- image panel to the left -->
+      <div id="modal-img-panel">
+        <img id="modal-img" src="" alt="" />
+      </div>
+    <!-- info panel to the right -->
+      <div id="modal-info-panel">
+        <p class="modal-eyebrow">Artwork Information</p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-artist"></p>
+        <p id="modal-date"></p>
+
+        <div class="modal-divider"></div> <!-- divider between the modal info header and main content-->
+
+        <div class="detail-row" id="row-medium" style="display: none;">
+          <p class="detail-label">Medium</p>
+          <p class="detail-value" id="modal-medium"></p>
+        </div>
+
+        <div class="detail-row" id="row-dims" style="display: none;">
+          <p class="detail-label">Dimensions</p>
+          <p class="detail-value" id="modal-dims"></p>
+        </div>
+
+        <div class="detail-row" id="row-dept" style="display:none;">
+          <p class="detail-label">Department</p>
+          <p class="detail-value" id="modal-dept"></p>
+        </div>
+
+        <div class="detail-row" id="row-credit" style="display:none;">
+          <p class="detail-label">Credit Line</p>
+          <p class="detail-value" id="modal-credit"></p>
+        </div>
+
+        <div class="detail-row" id="row-place" style="display:none;">
+          <p class="detail-label">Place of Origin</p>
+          <p class="detail-value" id="modal-place"></p>
+        </div>
+
+        <div class="detail-row" id="row-ref" style="display:none">
+          <p class="detail-label">Reference No.</p>
+          <p class="detail-value" id="modal-ref"></p>
+        </div>
+
+        <div id="row-desc" style="display:none">
+          <div class="modal-divider"></div>
+          <p class="detail-label">About This Work</p>
+          <div id="modal-description"></div>
+        </div>
+
+        <div class="modal-aic-link">
+          <a id="modal-aic-link" href="#" target="_blank">View on AIC Website</a>
+        </div>
+
+      </div>
+
+    </div>
+
+    <button id="modal-prev">←</button>
+    <button id="modal-next">→</button> 
+    <button id="modal-close">x</button>
+
+  </div>
+
+</body>
+</html>
